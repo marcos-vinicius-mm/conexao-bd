@@ -1,150 +1,140 @@
-# CRUD no Jupyter Notebook: passo-a-passo
+# Aplicativo de Monitoramento Ambiental Colaborativo
 
-Repositório: https://github.com/liviaalmada/conexao-bd.git
+Projeto da disciplina **Fundamentos de Bancos de Dados** (UFC Quixadá), Etapa 2.
 
-Tutorial em vídeo: 
-https://youtu.be/ixW90j1OKSc?si=53Xc-iBEQliYYrtq
+Cidadãos registram ocorrências ambientais (descarte irregular de lixo, desmatamento, poluição de rios), confirmam registros de outros usuários, comentam e organizam ações de preservação. Moderadores acompanham a situação de cada ocorrência e os órgãos públicos recebem os encaminhamentos.
 
-Outros vídeos:https://youtu.be/uGx9DCFFHu0
+## Equipe
 
-A função deste tutorial é guiá-lo na utilização de uma ferramenta CRUD pré preparada para o trabalho da disciplina de Fundamentos de Bancos de Dados.
+| Integrante | CRUD (tabela) | Pasta |
+|---|---|---|
+| Matheus Castelo Branco de Oliveira | `acao_preservacao` | `python/app_matheus/` |
+| Marcos Vinícius de Morais Maniçoba | `TABELA_DO_MARCOS` | `python/app_marcos/` |
+| Francisco Tiago de Souza Liberato | `TABELA_DO_TIAGO` | `python/app_tiago/` |
 
-Note que os exemplos de SQL e BD utilizados são simples e servem para fins de tutorial. Você deve modificar o código de forma que funcione com o seu próprio Banco de Dados.
-
-# Pré-requisitos
-
-1. Python
-2. Jupyter Notebook
-3. ipykernel (caso deseje executar os códigos no VS Code)
-4. Ter um Banco de Dados definido e executando no Postgres 
-
-# Passo-a-passo
-
-1. Acesse [https://github.com/liviaalmada/conexao-bd.git](https://github.com/liviaalmada/conexao-bd.git) e faça um fork do repositório no seu próprio GitHub
-2. Use git e faça um clone local na sua máquina do repositório que você acabou de adicionar ao seu próprio GitHub
-3. Abra o repositório em algum editor de código (Usarei VS Code)
-4. Acesse a pasta “python”
-5. Execute no terminal:
-    
-    Se estiver usando Linux / MacOS ou WSL:
-    
-    ```bash
-    python3 -m venv venv
-    source venv/bin/activate
-    ```
-    
-    Se estiver usando Windows:
-    
-    ```markdown
-    python -m venv venv
-    venv\Scripts\activate
-    ```
-    
-6. Verifique se o conteúdo do arquivo requirements.txt é:
+## Estrutura do repositório
 
 ```
-txt
-pandas
-sqlalchemy
-psycopg2-binary
-panel
-python-dotenv
+├── README.md
+├── sql/
+│   ├── 01_create.sql        # criação das tabelas, restrições, índice e triggers
+│   └── 02_insert.sql        # população do banco
+├── docs/                    # diagramas ER e relacional, relatório
+├── python/
+│   ├── banco.py             # imports e conexão, comuns aos três CRUDs
+│   ├── requirements.txt
+│   ├── app_matheus/         # CRUD de acao_preservacao
+│   ├── app_marcos/          # CRUD de TABELA_DO_MARCOS
+│   └── app_tiago/           # CRUD de TABELA_DO_TIAGO
+├── jdbc-dao/                # material da professora (exemplo em Java)
+└── assets/                  # imagens do tutorial da professora
 ```
 
-1. Execute
+## Modelo de dados
+
+O banco tem **13 tabelas**: `usuario`, `categoria`, `localizacao`, `orgao`, `ocorrencia`, `evidencia`, `comentario`, `confirmacao`, `denuncia`, `historico_situacao`, `encaminhamento`, `acao_preservacao` e `participacao`.
+
+- Diagrama ER e esquema relacional: pasta [`docs/`](docs/).
+- `evidencia` é entidade fraca: a chave primária é (`id_ocorrencia`, `id`), com `id` de 1 a 5 (no máximo 5 evidências por ocorrência).
+- `confirmacao` e `participacao` são tabelas associativas (relacionamentos N:M).
+
+### Regras de integridade além das chaves
+
+| Regra | Onde está |
+|---|---|
+| Perfil, situação, tipo, motivo e status só aceitam valores fixos | `CHECK` |
+| Data do fato não pode ser posterior ao registro | `CHECK` em `ocorrencia` |
+| Retorno de encaminhamento não pode ser anterior ao envio | `CHECK` em `encaminhamento` |
+| Arquivar uma ocorrência exige justificativa | `CHECK` em `historico_situacao` |
+| Só um encaminhamento em aberto por ocorrência e órgão | índice único parcial `ux_encaminhamento_aberto` |
+| O autor não pode confirmar a própria ocorrência | trigger `tg_confirmacao_propria` |
+| Ocorrência resolvida ou arquivada não aceita comentários | trigger `tg_comentario_aberto` |
+| Inscrição só em ação agendada e dentro do limite de participantes | trigger `tg_participacao_valida` |
+| Ação com participantes só pode ser excluída depois de cancelada | trigger `tg_acao_delete` |
+| Denúncia julgada procedente marca a ocorrência como removida | trigger `tg_denuncia_procedente` |
+
+## Como executar
+
+### 1. Pré-requisitos 
+
+- Python 3.10 ou superior
+- Um banco PostgreSQL. Duas opções:
+  - **Supabase** (nuvem, gratuito): use a conexão **Session pooler** (compatível com IPv4).
+  - **PostgreSQL local**.
+
+### 2. Criar o banco
+
+Execute, nesta ordem, no editor SQL do Supabase (ou com `psql` no banco local):
+
+1. `sql/[script]_create.sql`
+2. `sql/[script]_insert.sql`
+
+### 3. Ambiente Python
+
+```bash
+cd python
+python -m venv venv
+```
+
+Ativar o ambiente:
+
+```bash
+# Windows (PowerShell)
+venv\Scripts\activate
+
+# Linux / macOS
+source venv/bin/activate
+```
+
+Instalar as bibliotecas:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-## Conectando com o BD
+### 4. Configurar a conexão
 
-1. Crie um arquivo .env
-    1. Insira as credenciais do seu BD
-        
-        DB_HOST=localhost 
-        DB_NAME=fbd-conexao (nome do seu Banco)
-        DB_USER=postgres
-        DB_PASS=root (senha para acessar o Banco)
-        
-    2. Garanta que o “.env” esteja no arquivo **.gitignore**, para que seus dados e sua senha não sejam expostos ao subir no GitHub
+Dentro da pasta do seu CRUD (por exemplo `python/app_matheus/`), copie `.env.example` para `.env` e preencha:
 
-<aside>
-🔎
-
-Estre trecho é responsável por usar as variáveis de ambiente que foram definidas e realizar a conexão direta com o BD
-
-![estabelencendo conexão com psycopg2](assets/con.png)
-
-estabelencendo conexão com psycopg2
-
-![criando uma engine com sqlalchemy ](assets/cnx.png)
-
-criando uma engine com sqlalchemy 
-
-</aside>
-
-## Executando
-
-```bash
-panel serve CRUD-(nome).ipynb --autoreload --show
+```
+DB_HOST=aws-1-us-west-2.pooler.supabase.com
+DB_PORT=5432
+DB_NAME=postgres
+DB_USER=postgres.ID_DO_SEU_PROJETO
+DB_PASS=sua_senha_aqui
 ```
 
-# Personalizando o seu código
+No banco local, use `DB_HOST=localhost`, o usuário `postgres` e o nome do seu banco.
 
-Note que, no arquivo **CRUD-panel.ipynb**, existem formas de se manipular os dados do BD que foi usado como exemplo, que possui atributos como **Nome**, **CPF**, **Data de nascimento**…
+> O arquivo `.env` contém a senha e **nunca** vai para o GitHub (está no `.gitignore`).
+> Use uma senha só com letras e números, para não precisar escapar caracteres na conexão.
 
-O seu objetivo aqui é realizar as alterações necessárias para que fique com a cara do seu próprio Banco de Dados.
+### 5. Rodar um CRUD
 
-# Crie um arquivo CRUD-(nome).ipynb para cada tabela do seu BD
+Entre na pasta do CRUD e execute (exemplo com o CRUD de `acao_preservacao`):
 
-## Atributos
+```bash
+cd python/app_matheus
+panel serve CRUD-acao_preservacao.ipynb --autoreload --show
+```
 
-No trecho abaixo, ficarão os campos dos atributos da tabela
+O navegador abre em `http://localhost:5006/CRUD-acao_preservacao`. Para parar, use `Ctrl + C`.
 
-![Atributos da tabela Pessoa ](assets/code.png)
+Os outros CRUDs seguem o mesmo comando, dentro da pasta de cada integrante.
 
-Atributos da tabela Pessoa 
+## O que cada CRUD faz
 
-## Botões
+- **Consultar:** lista os registros, com busca por nome.
+- **Inserir:** valida os campos obrigatórios antes de enviar ao banco.
+- **Atualizar:** clique em uma linha da tabela para carregar o formulário e salvar as alterações.
+- **Excluir:** pede confirmação antes de apagar.
+- **Erros do banco:** chave duplicada, chave estrangeira, campo obrigatório, `CHECK` e regras dos triggers aparecem como mensagens claras, sem derrubar a aplicação.
 
-O trecho a seguir você não precisará alterar, pois ele serve para mostrar botões na interface que realizarão cada uma das tarefas Consultar, Inserir, Excluir e Atualizar.
+## Tecnologias
 
-![bttns.png](assets/bttns.png)
+PostgreSQL · Python · psycopg2 (escritas) · SQLAlchemy e pandas (consultas) · Jupyter Notebook · Panel (interface)
 
-<aside>
-🔎
+## Entrega
 
-### Como o código assimila as funções ao seu botão específico?
-
-Indicando que a ordem dos botões será Consultar, Inserir, Atualizar e Excluir e chamando a função table_creator para que ela chame a função correta.
-
-![Usando ***bind*** para vincular aos botões](assets/bind.png)
-
-Usando ***bind*** para vincular aos botões
-
-Na função table_creator, a ordem estabelecida acima é obedecida e então a função correta para realizar a tarefa é chamada
-
-![descobrindo qual botão foi apertado de acordo com o que foi anexado no ***bind*** e chamando a função correta](assets/table_creator.png)
-
-descobrindo qual botão foi apertado de acordo com o que foi anexado no ***bind*** e chamando a função correta
-
-Por fim, é necessário montar o layout da interface para que apareça corretamente na hora da execução
-
-![montando *layout*](assets/montando_interface.png)
-
-montando *layout*
-
-</aside>
-
-# Resumo
-
-Para cada tabela, um arquivo .ipynb que deve conter as informações:
-
-| O que mudar | Onde |
-| --- | --- |
-| Nome do arquivo | `CRUD-suatabela.ipynb` |
-| Widgets de entrada | Trocar `nome`, `cpf`, `datanasc`, `sexo`, `salario` pelos atributos reais da sua tabela |
-| Queries SQL | `select * from pessoa`, `insert into pessoa(...)`, etc.  alterar com os nomes da sua tabela e colunas |
-| Botões | **Não precisa mudar** |
-| `table_creator` / `pn.bind` | **Não precisa mudar** |
+- Vídeo de apresentação: `LINK_DO_VIDEO`
+- Relatório: `docs/relatorio.pdf`
