@@ -21,7 +21,6 @@ Cidadãos registram ocorrências ambientais (descarte irregular de lixo, desmata
 │   └── 02_insert.sql        # população do banco
 ├── docs/                    # diagramas ER e relacional, relatório
 ├── python/
-│   ├── banco.py             # imports e conexão, comuns aos três CRUDs
 │   ├── requirements.txt
 │   ├── app_matheus/         # CRUD de acao_preservacao
 │   ├── app_marcos/          # CRUD de TABELA_DO_MARCOS
@@ -55,7 +54,7 @@ O banco tem **13 tabelas**: `usuario`, `categoria`, `localizacao`, `orgao`, `oco
 
 ## Como executar
 
-### 1. Pré-requisitos 
+### 1. Pré-requisitos
 
 - Python 3.10 ou superior
 - Um banco PostgreSQL. Duas opções:
@@ -66,8 +65,8 @@ O banco tem **13 tabelas**: `usuario`, `categoria`, `localizacao`, `orgao`, `oco
 
 Execute, nesta ordem, no editor SQL do Supabase (ou com `psql` no banco local):
 
-1. `sql/[script]_create.sql`
-2. `sql/[script]_insert.sql`
+1. `sql/01_create.sql`
+2. `sql/02_insert.sql`
 
 ### 3. Ambiente Python
 
@@ -128,11 +127,12 @@ Os outros CRUDs seguem o mesmo comando, dentro da pasta de cada integrante.
 - **Inserir:** valida os campos obrigatórios antes de enviar ao banco.
 - **Atualizar:** clique em uma linha da tabela para carregar o formulário e salvar as alterações.
 - **Excluir:** pede confirmação antes de apagar.
+- **Home e Gráficos:** a aplicação abre em uma Home com dois botões, um para o CRUD e outro para os gráficos da tabela, que são refeitos a cada vez que a tela é aberta.
 - **Erros do banco:** chave duplicada, chave estrangeira, campo obrigatório, `CHECK` e regras dos triggers aparecem como mensagens claras, sem derrubar a aplicação.
 
 ## Tecnologias
 
-PostgreSQL · Python · psycopg2 (escritas) · SQLAlchemy e pandas (consultas) · Jupyter Notebook · Panel (interface)
+PostgreSQL · Python · psycopg2 (escritas) · SQLAlchemy e pandas (consultas) · Jupyter Notebook · Panel (interface) · Matplotlib (gráficos)
 
 ## Entrega
 
