@@ -1,0 +1,1893 @@
+{
+  "diagramType": 2,
+  "data": {
+    "nodes": [
+      {
+        "id": "a0a17669-7eb6-4b40-91c4-505959810dcf",
+        "type": "Table",
+        "position": {
+          "x": -1100,
+          "y": -700
+        },
+        "data": {
+          "label": "usuario",
+          "isConnectable": false,
+          "columns": [
+            {
+              "id": "9be4fece-b954-481f-9932-922e19b9e844",
+              "name": "id",
+              "type": "INT",
+              "position": 0,
+              "isPrimaryKey": true,
+              "isOptional": false,
+              "isUnique": false
+            },
+            {
+              "id": "914dea0e-d2b8-423a-82ce-8423a7230f31",
+              "name": "nome",
+              "type": "VARCHAR(n)",
+              "position": 1,
+              "size": "100",
+              "isPrimaryKey": false,
+              "isOptional": false,
+              "isUnique": false
+            },
+            {
+              "id": "11876363-a76e-4090-abeb-5082e63e1beb",
+              "name": "email",
+              "type": "VARCHAR(n)",
+              "position": 2,
+              "size": "100",
+              "isPrimaryKey": false,
+              "isOptional": false,
+              "isUnique": true
+            },
+            {
+              "id": "c6b5589c-f2c2-4c00-afa8-5609e3e07e90",
+              "name": "senha",
+              "type": "VARCHAR(n)",
+              "position": 3,
+              "size": "255",
+              "isPrimaryKey": false,
+              "isOptional": false,
+              "isUnique": false
+            },
+            {
+              "id": "184dd167-f26f-4d29-b9fb-6d51973c0a4a",
+              "name": "perfil",
+              "type": "VARCHAR(n)",
+              "position": 4,
+              "size": "20",
+              "isPrimaryKey": false,
+              "isOptional": false,
+              "isUnique": false
+            },
+            {
+              "id": "b2852c4e-fe50-478a-bf0b-0e2111dabce2",
+              "name": "cidade",
+              "type": "VARCHAR(n)",
+              "position": 5,
+              "size": "60",
+              "isPrimaryKey": false,
+              "isOptional": false,
+              "isUnique": false
+            },
+            {
+              "id": "2de19375-a97e-48d7-8bff-a2d0e2c25689",
+              "name": "telefone",
+              "type": "VARCHAR(n)",
+              "position": 6,
+              "size": "15",
+              "isPrimaryKey": false,
+              "isOptional": true,
+              "isUnique": false
+            },
+            {
+              "id": "80f5a60d-34a6-44b3-85cb-134a1e749def",
+              "name": "ativo",
+              "type": "Custom",
+              "position": 7,
+              "size": "BOOLEAN",
+              "isPrimaryKey": false,
+              "isOptional": false,
+              "isUnique": false
+            },
+            {
+              "id": "8b14eea6-01b7-49fd-a5fc-7646eda839d3",
+              "name": "data_cadastro",
+              "type": "DATE",
+              "position": 8,
+              "isPrimaryKey": false,
+              "isOptional": false,
+              "isUnique": false
+            }
+          ],
+          "isSelected": false,
+          "isFactTable": false
+        },
+        "measured": {
+          "width": 280,
+          "height": 264
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "86db3d80-ffd0-464a-8c28-9a22e44474dc",
+        "type": "Table",
+        "position": {
+          "x": -1100,
+          "y": -366
+        },
+        "data": {
+          "label": "confirmacao",
+          "isConnectable": false,
+          "columns": [
+            {
+              "id": "fk_1602152f-9213-465f-876c-190df4321610",
+              "name": "fk_usuario",
+              "type": "None",
+              "position": 0,
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "0a9e2210-ec83-4e41-b2af-a6c85c009b17",
+                "sourceTableId": "a0a17669-7eb6-4b40-91c4-505959810dcf",
+                "columns": [
+                  {
+                    "id": "fk_9be4fece-b954-481f-9932-922e19b9e844",
+                    "name": "id_usuario",
+                    "type": "INT"
+                  }
+                ]
+              },
+              "isPrimaryKey": true,
+              "isOptional": false,
+              "isUnique": false
+            },
+            {
+              "id": "fk_4835c24d-c50a-4f40-97ca-cde774fbf331",
+              "name": "fk_ocorrencia",
+              "type": "None",
+              "position": 1,
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "3a2ba171-51df-4619-8346-d282bee662c5",
+                "sourceTableId": "e1a0a209-b24e-4d51-a8c3-d2632ae6d064",
+                "columns": [
+                  {
+                    "id": "fk_05346781-d76b-40a1-b74d-180f0419d98c",
+                    "name": "id_ocorrencia",
+                    "type": "INT"
+                  }
+                ]
+              },
+              "isPrimaryKey": true,
+              "isOptional": false,
+              "isUnique": false
+            },
+            {
+              "id": "79aa8d69-088b-4943-84d8-3cb5dd2c2328",
+              "name": "data",
+              "type": "DATE",
+              "position": 2,
+              "isPrimaryKey": false,
+              "isOptional": false,
+              "isUnique": false
+            }
+          ],
+          "isSelected": false,
+          "isFactTable": false
+        },
+        "measured": {
+          "width": 280,
+          "height": 108
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "a6d8a34b-5a3f-4e13-a0b9-f15535403174",
+        "type": "Table",
+        "position": {
+          "x": -1100,
+          "y": -188
+        },
+        "data": {
+          "label": "denuncia",
+          "isConnectable": false,
+          "columns": [
+            {
+              "id": "a2b6be0d-4087-482e-b5b0-5be8d1dac581",
+              "name": "id",
+              "type": "INT",
+              "position": 0,
+              "isPrimaryKey": true,
+              "isOptional": false,
+              "isUnique": false
+            },
+            {
+              "id": "296c0a03-5fc5-4a8b-bae7-a665dde6912a",
+              "name": "motivo",
+              "type": "VARCHAR(n)",
+              "position": 1,
+              "size": "20",
+              "isPrimaryKey": false,
+              "isOptional": false,
+              "isUnique": false
+            },
+            {
+              "id": "1bffa7a8-846c-4cff-9fde-dacf8add0918",
+              "name": "observacao",
+              "type": "VARCHAR(n)",
+              "position": 2,
+              "size": "300",
+              "isPrimaryKey": false,
+              "isOptional": true,
+              "isUnique": false
+            },
+            {
+              "id": "d52137a7-967d-4bdb-adf1-989c5a5c2fc9",
+              "name": "status",
+              "type": "VARCHAR(n)",
+              "position": 3,
+              "size": "20",
+              "isPrimaryKey": false,
+              "isOptional": false,
+              "isUnique": false
+            },
+            {
+              "id": "3466edab-4f6a-4da8-ac9c-e2211e829eb4",
+              "name": "data_denuncia",
+              "type": "DATE",
+              "position": 4,
+              "isPrimaryKey": false,
+              "isOptional": false,
+              "isUnique": false
+            },
+            {
+              "id": "fk_99267d5b-b9b7-424f-95cc-3c31a0c5dc5c",
+              "name": "fk_usuario",
+              "type": "None",
+              "position": 5,
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "3263294d-0854-4620-8c64-8f8d61aba8ca",
+                "sourceTableId": "a0a17669-7eb6-4b40-91c4-505959810dcf",
+                "columns": [
+                  {
+                    "id": "fk_9be4fece-b954-481f-9932-922e19b9e844",
+                    "name": "id_usuario",
+                    "type": "INT"
+                  }
+                ]
+              },
+              "isPrimaryKey": false,
+              "isOptional": false,
+              "isUnique": false,
+              "groupNumbers": [
+                1
+              ]
+            },
+            {
+              "id": "fk_5492082a-47c2-4bf2-9919-e3f54ec79753",
+              "name": "fk_ocorrencia",
+              "type": "None",
+              "position": 6,
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "bf5c31ab-c1a6-4048-b839-9824dcedf0a2",
+                "sourceTableId": "e1a0a209-b24e-4d51-a8c3-d2632ae6d064",
+                "columns": [
+                  {
+                    "id": "fk_05346781-d76b-40a1-b74d-180f0419d98c",
+                    "name": "id_ocorrencia",
+                    "type": "INT"
+                  }
+                ]
+              },
+              "isPrimaryKey": false,
+              "isOptional": false,
+              "isUnique": false,
+              "groupNumbers": [
+                1
+              ]
+            }
+          ],
+          "isSelected": false,
+          "isFactTable": false
+        },
+        "measured": {
+          "width": 280,
+          "height": 212
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "1b912ec2-62b0-4096-8a1c-275062d75caa",
+        "type": "Table",
+        "position": {
+          "x": -1100,
+          "y": 94
+        },
+        "data": {
+          "label": "historico_situacao",
+          "isConnectable": false,
+          "columns": [
+            {
+              "id": "bbf5d654-a1ed-4151-896d-f6a678fdf07d",
+              "name": "id",
+              "type": "INT",
+              "position": 0,
+              "isPrimaryKey": true,
+              "isOptional": false,
+              "isUnique": false
+            },
+            {
+              "id": "4e7f1452-f190-4240-a145-fbcf2278aacc",
+              "name": "situacao_anterior",
+              "type": "VARCHAR(n)",
+              "position": 1,
+              "size": "20",
+              "isPrimaryKey": false,
+              "isOptional": false,
+              "isUnique": false
+            },
+            {
+              "id": "5052a77f-b2e3-4fd3-aad2-20214dd686a0",
+              "name": "situacao_nova",
+              "type": "VARCHAR(n)",
+              "position": 2,
+              "size": "20",
+              "isPrimaryKey": false,
+              "isOptional": false,
+              "isUnique": false
+            },
+            {
+              "id": "2eb77972-741b-4aee-a177-536a97ab854e",
+              "name": "justificativa",
+              "type": "VARCHAR(n)",
+              "position": 3,
+              "size": "300",
+              "isPrimaryKey": false,
+              "isOptional": true,
+              "isUnique": false
+            },
+            {
+              "id": "d4081584-fe7f-4466-a5b4-c35c14ebc081",
+              "name": "data_hora",
+              "type": "Custom",
+              "position": 4,
+              "size": "TIMESTAMP",
+              "isPrimaryKey": false,
+              "isOptional": false,
+              "isUnique": false
+            },
+            {
+              "id": "fk_7b06faa6-7ada-4d0b-835d-0368e41519fd",
+              "name": "fk_ocorrencia",
+              "type": "None",
+              "position": 5,
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "7b436986-1884-427c-b326-1e171b1d5e75",
+                "sourceTableId": "e1a0a209-b24e-4d51-a8c3-d2632ae6d064",
+                "columns": [
+                  {
+                    "id": "fk_05346781-d76b-40a1-b74d-180f0419d98c",
+                    "name": "id_ocorrencia",
+                    "type": "INT"
+                  }
+                ]
+              },
+              "isPrimaryKey": false,
+              "isOptional": false,
+              "isUnique": false
+            },
+            {
+              "id": "fk_643ebc8d-aebb-4b31-83df-feae717ec0fb",
+              "name": "fk_usuario",
+              "type": "None",
+              "position": 6,
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "50eb96c9-0292-4153-a5b5-7feea12b44aa",
+                "sourceTableId": "a0a17669-7eb6-4b40-91c4-505959810dcf",
+                "columns": [
+                  {
+                    "id": "fk_9be4fece-b954-481f-9932-922e19b9e844",
+                    "name": "id_usuario",
+                    "type": "INT"
+                  }
+                ]
+              },
+              "isPrimaryKey": false,
+              "isOptional": false,
+              "isUnique": false
+            }
+          ],
+          "isSelected": false,
+          "isFactTable": false
+        },
+        "measured": {
+          "width": 280,
+          "height": 212
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "e1a0a209-b24e-4d51-a8c3-d2632ae6d064",
+        "type": "Table",
+        "position": {
+          "x": -700,
+          "y": -700
+        },
+        "data": {
+          "label": "ocorrencia",
+          "isConnectable": false,
+          "columns": [
+            {
+              "id": "05346781-d76b-40a1-b74d-180f0419d98c",
+              "name": "id",
+              "type": "INT",
+              "position": 0,
+              "isPrimaryKey": true,
+              "isOptional": false,
+              "isUnique": false
+            },
+            {
+              "id": "b0a884d9-2aac-4514-a291-3ecdcb0c8ec2",
+              "name": "titulo",
+              "type": "VARCHAR(n)",
+              "position": 1,
+              "size": "100",
+              "isPrimaryKey": false,
+              "isOptional": false,
+              "isUnique": false
+            },
+            {
+              "id": "c044acc3-419e-49d4-a085-de09b78ce51e",
+              "name": "descricao",
+              "type": "Custom",
+              "position": 2,
+              "size": "TEXT",
+              "isPrimaryKey": false,
+              "isOptional": false,
+              "isUnique": false
+            },
+            {
+              "id": "4dc7bac5-7cc2-4a00-ac4e-78f81eb3becd",
+              "name": "data_fato",
+              "type": "DATE",
+              "position": 3,
+              "isPrimaryKey": false,
+              "isOptional": false,
+              "isUnique": false
+            },
+            {
+              "id": "f49809e0-e3a6-4b45-a691-a414e4b72baf",
+              "name": "hora_fato",
+              "type": "Custom",
+              "position": 4,
+              "size": "TIME",
+              "isPrimaryKey": false,
+              "isOptional": true,
+              "isUnique": false
+            },
+            {
+              "id": "5022ae1a-3413-4e86-9b8e-b852f7a20557",
+              "name": "data_registro",
+              "type": "Custom",
+              "position": 5,
+              "size": "TIMESTAMP",
+              "isPrimaryKey": false,
+              "isOptional": false,
+              "isUnique": false
+            },
+            {
+              "id": "2c9e4d02-f15b-4f09-a1f5-e442ff3763c3",
+              "name": "situacao",
+              "type": "VARCHAR(n)",
+              "position": 6,
+              "size": "20",
+              "isPrimaryKey": false,
+              "isOptional": false,
+              "isUnique": false
+            },
+            {
+              "id": "1ad89f38-dc69-4847-9356-59bfe9de5365",
+              "name": "removida",
+              "type": "Custom",
+              "position": 7,
+              "size": "BOOLEAN",
+              "isPrimaryKey": false,
+              "isOptional": false,
+              "isUnique": false
+            },
+            {
+              "id": "fk_a845c5dd-1cd8-4580-aeba-1f07edc49e7c",
+              "name": "fk_usuario",
+              "type": "None",
+              "position": 8,
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "3dce41aa-5a30-4b5f-a0dc-de7faa2c64e7",
+                "sourceTableId": "a0a17669-7eb6-4b40-91c4-505959810dcf",
+                "columns": [
+                  {
+                    "id": "fk_9be4fece-b954-481f-9932-922e19b9e844",
+                    "name": "id_usuario",
+                    "type": "INT"
+                  }
+                ]
+              },
+              "isPrimaryKey": false,
+              "isOptional": false,
+              "isUnique": false
+            },
+            {
+              "id": "fk_af55b805-5139-45a4-bd84-cd15062ca4aa",
+              "name": "fk_categoria",
+              "type": "None",
+              "position": 9,
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "464f286b-bca0-4e96-9d3b-1ff35bcaf9cd",
+                "sourceTableId": "2885c16b-fdf9-4c69-b46d-2534ea04af09",
+                "columns": [
+                  {
+                    "id": "fk_0c01db38-fb72-4c59-95b6-d1f67251525d",
+                    "name": "id_categoria",
+                    "type": "INT"
+                  }
+                ]
+              },
+              "isPrimaryKey": false,
+              "isOptional": false,
+              "isUnique": false
+            },
+            {
+              "id": "fk_d7c739c3-51a3-45e4-bd0f-f55f018b541a",
+              "name": "fk_localizacao",
+              "type": "None",
+              "position": 10,
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "771513f5-eb0c-4c69-8fe2-b65a76ef9e69",
+                "sourceTableId": "2a0a867f-f618-4850-96c0-d34d7ce15490",
+                "columns": [
+                  {
+                    "id": "fk_e05efa0f-9428-451d-867a-7ae55345a752",
+                    "name": "id_localizacao",
+                    "type": "INT"
+                  }
+                ]
+              },
+              "isPrimaryKey": false,
+              "isOptional": false,
+              "isUnique": false
+            }
+          ],
+          "isSelected": false,
+          "isFactTable": false
+        },
+        "measured": {
+          "width": 280,
+          "height": 316
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "9a637f0a-f308-4228-aa91-e19c404f92a7",
+        "type": "Table",
+        "position": {
+          "x": -700,
+          "y": -314
+        },
+        "data": {
+          "label": "comentario",
+          "isConnectable": false,
+          "columns": [
+            {
+              "id": "0558ac2f-3adb-480f-a30a-6bb7527594bd",
+              "name": "id",
+              "type": "INT",
+              "position": 0,
+              "isPrimaryKey": true,
+              "isOptional": false,
+              "isUnique": false
+            },
+            {
+              "id": "971ced47-d8a2-4140-af42-48d963e20026",
+              "name": "texto",
+              "type": "VARCHAR(n)",
+              "position": 1,
+              "size": "500",
+              "isPrimaryKey": false,
+              "isOptional": false,
+              "isUnique": false
+            },
+            {
+              "id": "b3b24120-04f1-4076-8dcf-50efbbbf9388",
+              "name": "data_hora",
+              "type": "Custom",
+              "position": 2,
+              "size": "TIMESTAMP",
+              "isPrimaryKey": false,
+              "isOptional": false,
+              "isUnique": false
+            },
+            {
+              "id": "fk_6fa8865c-cd36-45d6-803c-4dbf36e9f206",
+              "name": "fk_usuario",
+              "type": "None",
+              "position": 3,
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "8aef11e2-67c5-40c6-932c-f85567430eb1",
+                "sourceTableId": "a0a17669-7eb6-4b40-91c4-505959810dcf",
+                "columns": [
+                  {
+                    "id": "fk_9be4fece-b954-481f-9932-922e19b9e844",
+                    "name": "id_usuario",
+                    "type": "INT"
+                  }
+                ]
+              },
+              "isPrimaryKey": false,
+              "isOptional": false,
+              "isUnique": false
+            },
+            {
+              "id": "fk_cfd607c1-3fde-43dd-9405-da6e81bd5222",
+              "name": "fk_ocorrencia",
+              "type": "None",
+              "position": 4,
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "59091e8c-8f7a-4863-aa06-b5da553b62a5",
+                "sourceTableId": "e1a0a209-b24e-4d51-a8c3-d2632ae6d064",
+                "columns": [
+                  {
+                    "id": "fk_05346781-d76b-40a1-b74d-180f0419d98c",
+                    "name": "id_ocorrencia",
+                    "type": "INT"
+                  }
+                ]
+              },
+              "isPrimaryKey": false,
+              "isOptional": false,
+              "isUnique": false
+            }
+          ],
+          "isSelected": false,
+          "isFactTable": false
+        },
+        "measured": {
+          "width": 280,
+          "height": 160
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "5c6a0c43-5a31-4733-997e-f069365a8197",
+        "type": "Table",
+        "position": {
+          "x": -700,
+          "y": -84
+        },
+        "data": {
+          "label": "evidencia",
+          "isConnectable": false,
+          "columns": [
+            {
+              "id": "fk_664b4d52-829c-4a76-9824-93209cd68a05",
+              "name": "fk_ocorrencia",
+              "type": "None",
+              "position": 0,
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "65b70541-28c1-468d-9924-245345fe2e87",
+                "sourceTableId": "e1a0a209-b24e-4d51-a8c3-d2632ae6d064",
+                "columns": [
+                  {
+                    "id": "fk_05346781-d76b-40a1-b74d-180f0419d98c",
+                    "name": "id_ocorrencia",
+                    "type": "INT"
+                  }
+                ]
+              },
+              "isPrimaryKey": true,
+              "isOptional": false,
+              "isUnique": false
+            },
+            {
+              "id": "a7705cd0-ca8c-45f5-a440-6ca1bcfd8643",
+              "name": "id",
+              "type": "INT",
+              "position": 1,
+              "isPrimaryKey": true,
+              "isOptional": false,
+              "isUnique": false
+            },
+            {
+              "id": "3f3394f2-025e-4b22-a397-00ac3434fdfd",
+              "name": "tipo",
+              "type": "VARCHAR(n)",
+              "position": 2,
+              "size": "20",
+              "isPrimaryKey": false,
+              "isOptional": false,
+              "isUnique": false
+            },
+            {
+              "id": "1fde11b2-378a-41b2-a7d0-a40595bdacbf",
+              "name": "arquivo",
+              "type": "VARCHAR(n)",
+              "position": 3,
+              "size": "255",
+              "isPrimaryKey": false,
+              "isOptional": false,
+              "isUnique": false
+            },
+            {
+              "id": "f4019b92-40e8-44cc-b652-f313c7716a97",
+              "name": "legenda",
+              "type": "VARCHAR(n)",
+              "position": 4,
+              "size": "150",
+              "isPrimaryKey": false,
+              "isOptional": true,
+              "isUnique": false
+            },
+            {
+              "id": "677bede6-aeea-4282-a401-57d4163225d8",
+              "name": "data_envio",
+              "type": "DATE",
+              "position": 5,
+              "isPrimaryKey": false,
+              "isOptional": false,
+              "isUnique": false
+            },
+            {
+              "id": "fk_0a3f1c79-3048-4aca-bfa9-068bfcfb5f73",
+              "name": "fk_usuario",
+              "type": "None",
+              "position": 6,
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "c596b6cd-ec12-4518-b05a-116d43b40661",
+                "sourceTableId": "a0a17669-7eb6-4b40-91c4-505959810dcf",
+                "columns": [
+                  {
+                    "id": "fk_9be4fece-b954-481f-9932-922e19b9e844",
+                    "name": "id_usuario",
+                    "type": "INT"
+                  }
+                ]
+              },
+              "isPrimaryKey": false,
+              "isOptional": false,
+              "isUnique": false
+            }
+          ],
+          "isSelected": false,
+          "isFactTable": false
+        },
+        "measured": {
+          "width": 280,
+          "height": 212
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "2885c16b-fdf9-4c69-b46d-2534ea04af09",
+        "type": "Table",
+        "position": {
+          "x": -300,
+          "y": -700
+        },
+        "data": {
+          "label": "categoria",
+          "isConnectable": false,
+          "columns": [
+            {
+              "id": "0c01db38-fb72-4c59-95b6-d1f67251525d",
+              "name": "id",
+              "type": "INT",
+              "position": 0,
+              "isPrimaryKey": true,
+              "isOptional": false,
+              "isUnique": false
+            },
+            {
+              "id": "754bfb17-7c66-47cf-9cb1-01245c8f4a91",
+              "name": "nome",
+              "type": "VARCHAR(n)",
+              "position": 1,
+              "size": "50",
+              "isPrimaryKey": false,
+              "isOptional": false,
+              "isUnique": true
+            },
+            {
+              "id": "56d8850c-2d11-4423-b1ea-c7d66ee54a69",
+              "name": "descricao",
+              "type": "VARCHAR(n)",
+              "position": 2,
+              "size": "200",
+              "isPrimaryKey": false,
+              "isOptional": true,
+              "isUnique": false
+            }
+          ],
+          "isSelected": false,
+          "isFactTable": false
+        },
+        "measured": {
+          "width": 280,
+          "height": 108
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "2a0a867f-f618-4850-96c0-d34d7ce15490",
+        "type": "Table",
+        "position": {
+          "x": -300,
+          "y": -522
+        },
+        "data": {
+          "label": "localizacao",
+          "isConnectable": false,
+          "columns": [
+            {
+              "id": "e05efa0f-9428-451d-867a-7ae55345a752",
+              "name": "id",
+              "type": "INT",
+              "position": 0,
+              "isPrimaryKey": true,
+              "isOptional": false,
+              "isUnique": false
+            },
+            {
+              "id": "82ad4cfb-3125-48ec-92a1-0076587ac901",
+              "name": "rua",
+              "type": "VARCHAR(n)",
+              "position": 1,
+              "size": "100",
+              "isPrimaryKey": false,
+              "isOptional": false,
+              "isUnique": false,
+              "groupNumbers": [
+                1
+              ]
+            },
+            {
+              "id": "ecb9d787-0a53-4b22-85ce-ee49f8f2cd32",
+              "name": "numero",
+              "type": "VARCHAR(n)",
+              "position": 2,
+              "size": "10",
+              "isPrimaryKey": false,
+              "isOptional": false,
+              "isUnique": false,
+              "groupNumbers": [
+                1
+              ]
+            },
+            {
+              "id": "6742c3ea-07d5-40e0-898f-efe2430ca73d",
+              "name": "bairro",
+              "type": "VARCHAR(n)",
+              "position": 3,
+              "size": "60",
+              "isPrimaryKey": false,
+              "isOptional": false,
+              "isUnique": false,
+              "groupNumbers": [
+                1
+              ]
+            },
+            {
+              "id": "17172ee8-14a6-4fa8-8839-beefee0a4318",
+              "name": "complemento",
+              "type": "VARCHAR(n)",
+              "position": 4,
+              "size": "60",
+              "isPrimaryKey": false,
+              "isOptional": true,
+              "isUnique": false
+            },
+            {
+              "id": "b03f42c3-8abd-4dd9-8d66-0c62d0350efc",
+              "name": "cidade",
+              "type": "VARCHAR(n)",
+              "position": 5,
+              "size": "60",
+              "isPrimaryKey": false,
+              "isOptional": false,
+              "isUnique": false,
+              "groupNumbers": [
+                1
+              ]
+            },
+            {
+              "id": "0ca39cfc-14c5-4943-b2b7-065ae8ea9cc5",
+              "name": "estado",
+              "type": "CHAR(n)",
+              "position": 6,
+              "size": "2",
+              "isPrimaryKey": false,
+              "isOptional": false,
+              "isUnique": false
+            },
+            {
+              "id": "c1f16020-b6fc-4947-9391-804aae335f99",
+              "name": "cep",
+              "type": "CHAR(n)",
+              "position": 7,
+              "size": "8",
+              "isPrimaryKey": false,
+              "isOptional": false,
+              "isUnique": false
+            },
+            {
+              "id": "8c86d41d-55b5-462f-8d35-1c7d46c9bd0d",
+              "name": "ponto_referencia",
+              "type": "VARCHAR(n)",
+              "position": 8,
+              "size": "100",
+              "isPrimaryKey": false,
+              "isOptional": true,
+              "isUnique": false
+            },
+            {
+              "id": "7a6d23a0-f46b-4a1d-8e29-99fced202223",
+              "name": "latitude",
+              "type": "Custom",
+              "position": 9,
+              "size": "NUMERIC(9,6)",
+              "isPrimaryKey": false,
+              "isOptional": true,
+              "isUnique": false
+            },
+            {
+              "id": "c8b24cdf-3ee1-4ef4-8e1a-b5f0082ea723",
+              "name": "longitude",
+              "type": "Custom",
+              "position": 10,
+              "size": "NUMERIC(9,6)",
+              "isPrimaryKey": false,
+              "isOptional": true,
+              "isUnique": false
+            }
+          ],
+          "isSelected": false,
+          "isFactTable": false
+        },
+        "measured": {
+          "width": 280,
+          "height": 316
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "a8980db6-eea2-4951-9517-a86dcf92cea1",
+        "type": "Table",
+        "position": {
+          "x": -300,
+          "y": -136
+        },
+        "data": {
+          "label": "encaminhamento",
+          "isConnectable": false,
+          "columns": [
+            {
+              "id": "769e2b4a-d26c-4a27-aae8-1469820b315c",
+              "name": "id",
+              "type": "INT",
+              "position": 0,
+              "isPrimaryKey": true,
+              "isOptional": false,
+              "isUnique": false
+            },
+            {
+              "id": "60727e25-b073-4087-88f3-eb378db0c2db",
+              "name": "data_envio",
+              "type": "DATE",
+              "position": 1,
+              "isPrimaryKey": false,
+              "isOptional": false,
+              "isUnique": false
+            },
+            {
+              "id": "5cab8b8b-9fae-4b9a-9765-265ea5d1f566",
+              "name": "providencia",
+              "type": "VARCHAR(n)",
+              "position": 2,
+              "size": "300",
+              "isPrimaryKey": false,
+              "isOptional": true,
+              "isUnique": false
+            },
+            {
+              "id": "e4bf4914-15cb-4746-883b-bc94fd82effc",
+              "name": "data_retorno",
+              "type": "DATE",
+              "position": 3,
+              "isPrimaryKey": false,
+              "isOptional": true,
+              "isUnique": false
+            },
+            {
+              "id": "9ca03a58-a137-48d6-8080-4eec9bbb8a1b",
+              "name": "resultado",
+              "type": "VARCHAR(n)",
+              "position": 4,
+              "size": "300",
+              "isPrimaryKey": false,
+              "isOptional": true,
+              "isUnique": false
+            },
+            {
+              "id": "fk_59bf6e8b-86e1-4390-b12c-7c337423685d",
+              "name": "fk_ocorrencia",
+              "type": "None",
+              "position": 5,
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "bb5d835e-5978-49ae-8221-11c8a6099a82",
+                "sourceTableId": "e1a0a209-b24e-4d51-a8c3-d2632ae6d064",
+                "columns": [
+                  {
+                    "id": "fk_05346781-d76b-40a1-b74d-180f0419d98c",
+                    "name": "id_ocorrencia",
+                    "type": "INT"
+                  }
+                ]
+              },
+              "isPrimaryKey": false,
+              "isOptional": false,
+              "isUnique": false
+            },
+            {
+              "id": "fk_a7803de6-8b9d-4b5d-aed8-40d1e253a71b",
+              "name": "fk_orgao",
+              "type": "None",
+              "position": 6,
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "ea3081fa-be34-4c00-87ae-9720df220ad4",
+                "sourceTableId": "35e96df7-2589-4061-93be-28d689b4a49c",
+                "columns": [
+                  {
+                    "id": "fk_9e79a3ac-265b-4632-8b5a-cadb83a4c897",
+                    "name": "id_orgao",
+                    "type": "INT"
+                  }
+                ]
+              },
+              "isPrimaryKey": false,
+              "isOptional": false,
+              "isUnique": false
+            }
+          ],
+          "isSelected": false,
+          "isFactTable": false
+        },
+        "measured": {
+          "width": 280,
+          "height": 212
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "35e96df7-2589-4061-93be-28d689b4a49c",
+        "type": "Table",
+        "position": {
+          "x": 100,
+          "y": -700
+        },
+        "data": {
+          "label": "orgao",
+          "isConnectable": false,
+          "columns": [
+            {
+              "id": "9e79a3ac-265b-4632-8b5a-cadb83a4c897",
+              "name": "id",
+              "type": "INT",
+              "position": 0,
+              "isPrimaryKey": true,
+              "isOptional": false,
+              "isUnique": false
+            },
+            {
+              "id": "b8279a5d-7660-46e6-bed0-b1688bfa3d55",
+              "name": "nome",
+              "type": "VARCHAR(n)",
+              "position": 1,
+              "size": "100",
+              "isPrimaryKey": false,
+              "isOptional": false,
+              "isUnique": false,
+              "groupNumbers": [
+                1
+              ]
+            },
+            {
+              "id": "62cb7e08-fbf8-4d43-b4d7-b8d698fc79e3",
+              "name": "tipo",
+              "type": "VARCHAR(n)",
+              "position": 2,
+              "size": "40",
+              "isPrimaryKey": false,
+              "isOptional": false,
+              "isUnique": false
+            },
+            {
+              "id": "f5ba2758-1da4-4986-acfa-4b25d8f87897",
+              "name": "cidade_atuacao",
+              "type": "VARCHAR(n)",
+              "position": 3,
+              "size": "60",
+              "isPrimaryKey": false,
+              "isOptional": false,
+              "isUnique": false,
+              "groupNumbers": [
+                1
+              ]
+            },
+            {
+              "id": "b3d4f3f0-02cc-41a0-a51d-d07852631abb",
+              "name": "email",
+              "type": "VARCHAR(n)",
+              "position": 4,
+              "size": "100",
+              "isPrimaryKey": false,
+              "isOptional": true,
+              "isUnique": true
+            },
+            {
+              "id": "982a525a-f18d-48b1-a4df-52036064e7b6",
+              "name": "telefone",
+              "type": "VARCHAR(n)",
+              "position": 5,
+              "size": "15",
+              "isPrimaryKey": false,
+              "isOptional": true,
+              "isUnique": false
+            }
+          ],
+          "isSelected": false,
+          "isFactTable": false
+        },
+        "measured": {
+          "width": 280,
+          "height": 186
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "9f15c7ec-584f-4c5d-9c72-6b1705752338",
+        "type": "Table",
+        "position": {
+          "x": 100,
+          "y": -444
+        },
+        "data": {
+          "label": "acao_preservacao",
+          "isConnectable": false,
+          "columns": [
+            {
+              "id": "7888bfb2-8692-405b-9430-6fdbdd4c9eb7",
+              "name": "id",
+              "type": "INT",
+              "position": 0,
+              "isPrimaryKey": true,
+              "isOptional": false,
+              "isUnique": false
+            },
+            {
+              "id": "24818538-fa59-4ab8-930b-466213e6de19",
+              "name": "nome",
+              "type": "VARCHAR(n)",
+              "position": 1,
+              "size": "100",
+              "isPrimaryKey": false,
+              "isOptional": false,
+              "isUnique": false
+            },
+            {
+              "id": "daca4b03-e0ab-48bf-9527-5b52941bc433",
+              "name": "descricao",
+              "type": "VARCHAR(n)",
+              "position": 2,
+              "size": "300",
+              "isPrimaryKey": false,
+              "isOptional": false,
+              "isUnique": false
+            },
+            {
+              "id": "21283a9f-48f6-4ab8-a842-ee67d2b549b2",
+              "name": "tipo",
+              "type": "VARCHAR(n)",
+              "position": 3,
+              "size": "30",
+              "isPrimaryKey": false,
+              "isOptional": false,
+              "isUnique": false
+            },
+            {
+              "id": "37342707-6a6b-4498-ae0b-1f5d9346f810",
+              "name": "data_hora",
+              "type": "Custom",
+              "position": 4,
+              "size": "TIMESTAMP",
+              "isPrimaryKey": false,
+              "isOptional": false,
+              "isUnique": false
+            },
+            {
+              "id": "f91b1ee1-e701-4c58-bcf3-a56732490f41",
+              "name": "limite_participantes",
+              "type": "INT",
+              "position": 5,
+              "isPrimaryKey": false,
+              "isOptional": true,
+              "isUnique": false
+            },
+            {
+              "id": "484c392e-bea4-4838-b273-d86af22e29a7",
+              "name": "situacao",
+              "type": "VARCHAR(n)",
+              "position": 6,
+              "size": "20",
+              "isPrimaryKey": false,
+              "isOptional": false,
+              "isUnique": false
+            },
+            {
+              "id": "fk_03fa335d-2b9d-4094-ba7e-40818d480c93",
+              "name": "fk_usuario",
+              "type": "None",
+              "position": 7,
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "53fb70e2-c77a-4a4d-a9cc-903d03ae54fd",
+                "sourceTableId": "a0a17669-7eb6-4b40-91c4-505959810dcf",
+                "columns": [
+                  {
+                    "id": "fk_9be4fece-b954-481f-9932-922e19b9e844",
+                    "name": "id_responsavel",
+                    "type": "INT"
+                  }
+                ]
+              },
+              "isPrimaryKey": false,
+              "isOptional": false,
+              "isUnique": false
+            },
+            {
+              "id": "fk_4946942d-9462-4095-a899-e493dd357031",
+              "name": "fk_localizacao",
+              "type": "None",
+              "position": 8,
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "06848050-4e71-41e5-b918-2d234d813181",
+                "sourceTableId": "2a0a867f-f618-4850-96c0-d34d7ce15490",
+                "columns": [
+                  {
+                    "id": "fk_e05efa0f-9428-451d-867a-7ae55345a752",
+                    "name": "id_localizacao",
+                    "type": "INT"
+                  }
+                ]
+              },
+              "isPrimaryKey": false,
+              "isOptional": false,
+              "isUnique": false
+            },
+            {
+              "id": "fk_bb1d92f1-4287-468e-9649-7e266066b767",
+              "name": "fk_ocorrencia",
+              "type": "None",
+              "position": 9,
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "ed4e4324-9044-432e-8a1b-9f017a1b1119",
+                "sourceTableId": "e1a0a209-b24e-4d51-a8c3-d2632ae6d064",
+                "columns": [
+                  {
+                    "id": "fk_05346781-d76b-40a1-b74d-180f0419d98c",
+                    "name": "id_ocorrencia",
+                    "type": "INT"
+                  }
+                ]
+              },
+              "isPrimaryKey": false,
+              "isOptional": true,
+              "isUnique": false
+            }
+          ],
+          "isSelected": false,
+          "isFactTable": false
+        },
+        "measured": {
+          "width": 280,
+          "height": 290
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "c3ef5f68-574f-4d43-8e5c-3499b4e3ca65",
+        "type": "Table",
+        "position": {
+          "x": 100,
+          "y": -84
+        },
+        "data": {
+          "label": "participacao",
+          "isConnectable": false,
+          "columns": [
+            {
+              "id": "fk_5733a03c-8de3-4687-9832-2cbb6c30f88c",
+              "name": "fk_usuario",
+              "type": "None",
+              "position": 0,
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "87e715ff-df59-4cb5-a181-17430e4cca08",
+                "sourceTableId": "a0a17669-7eb6-4b40-91c4-505959810dcf",
+                "columns": [
+                  {
+                    "id": "fk_9be4fece-b954-481f-9932-922e19b9e844",
+                    "name": "id_usuario",
+                    "type": "INT"
+                  }
+                ]
+              },
+              "isPrimaryKey": true,
+              "isOptional": false,
+              "isUnique": false
+            },
+            {
+              "id": "fk_4ccb8f8c-c8e9-47b2-95a4-310c8a6850c9",
+              "name": "fk_acao_preservacao",
+              "type": "None",
+              "position": 1,
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "5d591c42-cb3a-4642-92aa-8e91d6a3964e",
+                "sourceTableId": "9f15c7ec-584f-4c5d-9c72-6b1705752338",
+                "columns": [
+                  {
+                    "id": "fk_7888bfb2-8692-405b-9430-6fdbdd4c9eb7",
+                    "name": "id_acao",
+                    "type": "INT"
+                  }
+                ]
+              },
+              "isPrimaryKey": true,
+              "isOptional": false,
+              "isUnique": false
+            },
+            {
+              "id": "a085d9e5-e5d2-4555-9b38-cd04dfdaafe1",
+              "name": "data_inscricao",
+              "type": "DATE",
+              "position": 2,
+              "isPrimaryKey": false,
+              "isOptional": false,
+              "isUnique": false
+            },
+            {
+              "id": "cac576c7-cd83-45d0-bbf8-a3ae1820671d",
+              "name": "presente",
+              "type": "Custom",
+              "position": 3,
+              "size": "BOOLEAN",
+              "isPrimaryKey": false,
+              "isOptional": true,
+              "isUnique": false
+            }
+          ],
+          "isSelected": false,
+          "isFactTable": false
+        },
+        "measured": {
+          "width": 280,
+          "height": 134
+        },
+        "selected": false,
+        "dragging": false
+      }
+    ],
+    "edges": [
+      {
+        "id": "a0a17669-7eb6-4b40-91c4-505959810dcf->86db3d80-ffd0-464a-8c28-9a22e44474dc_0a9e2210-ec83-4e41-b2af-a6c85c009b17",
+        "type": "Relational",
+        "source": "a0a17669-7eb6-4b40-91c4-505959810dcf",
+        "targetHandle": "foreign-key-handle-0a9e2210-ec83-4e41-b2af-a6c85c009b17",
+        "target": "86db3d80-ffd0-464a-8c28-9a22e44474dc",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "0a9e2210-ec83-4e41-b2af-a6c85c009b17",
+            "sourceTableId": "a0a17669-7eb6-4b40-91c4-505959810dcf",
+            "columns": [
+              {
+                "id": "fk_9be4fece-b954-481f-9932-922e19b9e844",
+                "name": "id",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "e1a0a209-b24e-4d51-a8c3-d2632ae6d064->86db3d80-ffd0-464a-8c28-9a22e44474dc_3a2ba171-51df-4619-8346-d282bee662c5",
+        "type": "Relational",
+        "source": "e1a0a209-b24e-4d51-a8c3-d2632ae6d064",
+        "targetHandle": "foreign-key-handle-3a2ba171-51df-4619-8346-d282bee662c5",
+        "target": "86db3d80-ffd0-464a-8c28-9a22e44474dc",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "3a2ba171-51df-4619-8346-d282bee662c5",
+            "sourceTableId": "e1a0a209-b24e-4d51-a8c3-d2632ae6d064",
+            "columns": [
+              {
+                "id": "fk_05346781-d76b-40a1-b74d-180f0419d98c",
+                "name": "id",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "a0a17669-7eb6-4b40-91c4-505959810dcf->a6d8a34b-5a3f-4e13-a0b9-f15535403174_3263294d-0854-4620-8c64-8f8d61aba8ca",
+        "type": "Relational",
+        "source": "a0a17669-7eb6-4b40-91c4-505959810dcf",
+        "targetHandle": "foreign-key-handle-3263294d-0854-4620-8c64-8f8d61aba8ca",
+        "target": "a6d8a34b-5a3f-4e13-a0b9-f15535403174",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "3263294d-0854-4620-8c64-8f8d61aba8ca",
+            "sourceTableId": "a0a17669-7eb6-4b40-91c4-505959810dcf",
+            "columns": [
+              {
+                "id": "fk_9be4fece-b954-481f-9932-922e19b9e844",
+                "name": "id",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "e1a0a209-b24e-4d51-a8c3-d2632ae6d064->a6d8a34b-5a3f-4e13-a0b9-f15535403174_bf5c31ab-c1a6-4048-b839-9824dcedf0a2",
+        "type": "Relational",
+        "source": "e1a0a209-b24e-4d51-a8c3-d2632ae6d064",
+        "targetHandle": "foreign-key-handle-bf5c31ab-c1a6-4048-b839-9824dcedf0a2",
+        "target": "a6d8a34b-5a3f-4e13-a0b9-f15535403174",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "bf5c31ab-c1a6-4048-b839-9824dcedf0a2",
+            "sourceTableId": "e1a0a209-b24e-4d51-a8c3-d2632ae6d064",
+            "columns": [
+              {
+                "id": "fk_05346781-d76b-40a1-b74d-180f0419d98c",
+                "name": "id",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "e1a0a209-b24e-4d51-a8c3-d2632ae6d064->1b912ec2-62b0-4096-8a1c-275062d75caa_7b436986-1884-427c-b326-1e171b1d5e75",
+        "type": "Relational",
+        "source": "e1a0a209-b24e-4d51-a8c3-d2632ae6d064",
+        "targetHandle": "foreign-key-handle-7b436986-1884-427c-b326-1e171b1d5e75",
+        "target": "1b912ec2-62b0-4096-8a1c-275062d75caa",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "7b436986-1884-427c-b326-1e171b1d5e75",
+            "sourceTableId": "e1a0a209-b24e-4d51-a8c3-d2632ae6d064",
+            "columns": [
+              {
+                "id": "fk_05346781-d76b-40a1-b74d-180f0419d98c",
+                "name": "id",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "a0a17669-7eb6-4b40-91c4-505959810dcf->1b912ec2-62b0-4096-8a1c-275062d75caa_50eb96c9-0292-4153-a5b5-7feea12b44aa",
+        "type": "Relational",
+        "source": "a0a17669-7eb6-4b40-91c4-505959810dcf",
+        "targetHandle": "foreign-key-handle-50eb96c9-0292-4153-a5b5-7feea12b44aa",
+        "target": "1b912ec2-62b0-4096-8a1c-275062d75caa",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "50eb96c9-0292-4153-a5b5-7feea12b44aa",
+            "sourceTableId": "a0a17669-7eb6-4b40-91c4-505959810dcf",
+            "columns": [
+              {
+                "id": "fk_9be4fece-b954-481f-9932-922e19b9e844",
+                "name": "id",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "a0a17669-7eb6-4b40-91c4-505959810dcf->e1a0a209-b24e-4d51-a8c3-d2632ae6d064_3dce41aa-5a30-4b5f-a0dc-de7faa2c64e7",
+        "type": "Relational",
+        "source": "a0a17669-7eb6-4b40-91c4-505959810dcf",
+        "targetHandle": "foreign-key-handle-3dce41aa-5a30-4b5f-a0dc-de7faa2c64e7",
+        "target": "e1a0a209-b24e-4d51-a8c3-d2632ae6d064",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "3dce41aa-5a30-4b5f-a0dc-de7faa2c64e7",
+            "sourceTableId": "a0a17669-7eb6-4b40-91c4-505959810dcf",
+            "columns": [
+              {
+                "id": "fk_9be4fece-b954-481f-9932-922e19b9e844",
+                "name": "id",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "2885c16b-fdf9-4c69-b46d-2534ea04af09->e1a0a209-b24e-4d51-a8c3-d2632ae6d064_464f286b-bca0-4e96-9d3b-1ff35bcaf9cd",
+        "type": "Relational",
+        "source": "2885c16b-fdf9-4c69-b46d-2534ea04af09",
+        "targetHandle": "foreign-key-handle-464f286b-bca0-4e96-9d3b-1ff35bcaf9cd",
+        "target": "e1a0a209-b24e-4d51-a8c3-d2632ae6d064",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "464f286b-bca0-4e96-9d3b-1ff35bcaf9cd",
+            "sourceTableId": "2885c16b-fdf9-4c69-b46d-2534ea04af09",
+            "columns": [
+              {
+                "id": "fk_0c01db38-fb72-4c59-95b6-d1f67251525d",
+                "name": "id",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "2a0a867f-f618-4850-96c0-d34d7ce15490->e1a0a209-b24e-4d51-a8c3-d2632ae6d064_771513f5-eb0c-4c69-8fe2-b65a76ef9e69",
+        "type": "Relational",
+        "source": "2a0a867f-f618-4850-96c0-d34d7ce15490",
+        "targetHandle": "foreign-key-handle-771513f5-eb0c-4c69-8fe2-b65a76ef9e69",
+        "target": "e1a0a209-b24e-4d51-a8c3-d2632ae6d064",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "771513f5-eb0c-4c69-8fe2-b65a76ef9e69",
+            "sourceTableId": "2a0a867f-f618-4850-96c0-d34d7ce15490",
+            "columns": [
+              {
+                "id": "fk_e05efa0f-9428-451d-867a-7ae55345a752",
+                "name": "id",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "a0a17669-7eb6-4b40-91c4-505959810dcf->9a637f0a-f308-4228-aa91-e19c404f92a7_8aef11e2-67c5-40c6-932c-f85567430eb1",
+        "type": "Relational",
+        "source": "a0a17669-7eb6-4b40-91c4-505959810dcf",
+        "targetHandle": "foreign-key-handle-8aef11e2-67c5-40c6-932c-f85567430eb1",
+        "target": "9a637f0a-f308-4228-aa91-e19c404f92a7",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "8aef11e2-67c5-40c6-932c-f85567430eb1",
+            "sourceTableId": "a0a17669-7eb6-4b40-91c4-505959810dcf",
+            "columns": [
+              {
+                "id": "fk_9be4fece-b954-481f-9932-922e19b9e844",
+                "name": "id",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "e1a0a209-b24e-4d51-a8c3-d2632ae6d064->9a637f0a-f308-4228-aa91-e19c404f92a7_59091e8c-8f7a-4863-aa06-b5da553b62a5",
+        "type": "Relational",
+        "source": "e1a0a209-b24e-4d51-a8c3-d2632ae6d064",
+        "targetHandle": "foreign-key-handle-59091e8c-8f7a-4863-aa06-b5da553b62a5",
+        "target": "9a637f0a-f308-4228-aa91-e19c404f92a7",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "59091e8c-8f7a-4863-aa06-b5da553b62a5",
+            "sourceTableId": "e1a0a209-b24e-4d51-a8c3-d2632ae6d064",
+            "columns": [
+              {
+                "id": "fk_05346781-d76b-40a1-b74d-180f0419d98c",
+                "name": "id",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "e1a0a209-b24e-4d51-a8c3-d2632ae6d064->5c6a0c43-5a31-4733-997e-f069365a8197_65b70541-28c1-468d-9924-245345fe2e87",
+        "type": "Relational",
+        "source": "e1a0a209-b24e-4d51-a8c3-d2632ae6d064",
+        "targetHandle": "foreign-key-handle-65b70541-28c1-468d-9924-245345fe2e87",
+        "target": "5c6a0c43-5a31-4733-997e-f069365a8197",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "65b70541-28c1-468d-9924-245345fe2e87",
+            "sourceTableId": "e1a0a209-b24e-4d51-a8c3-d2632ae6d064",
+            "columns": [
+              {
+                "id": "fk_05346781-d76b-40a1-b74d-180f0419d98c",
+                "name": "id",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "a0a17669-7eb6-4b40-91c4-505959810dcf->5c6a0c43-5a31-4733-997e-f069365a8197_c596b6cd-ec12-4518-b05a-116d43b40661",
+        "type": "Relational",
+        "source": "a0a17669-7eb6-4b40-91c4-505959810dcf",
+        "targetHandle": "foreign-key-handle-c596b6cd-ec12-4518-b05a-116d43b40661",
+        "target": "5c6a0c43-5a31-4733-997e-f069365a8197",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "c596b6cd-ec12-4518-b05a-116d43b40661",
+            "sourceTableId": "a0a17669-7eb6-4b40-91c4-505959810dcf",
+            "columns": [
+              {
+                "id": "fk_9be4fece-b954-481f-9932-922e19b9e844",
+                "name": "id",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "e1a0a209-b24e-4d51-a8c3-d2632ae6d064->a8980db6-eea2-4951-9517-a86dcf92cea1_bb5d835e-5978-49ae-8221-11c8a6099a82",
+        "type": "Relational",
+        "source": "e1a0a209-b24e-4d51-a8c3-d2632ae6d064",
+        "targetHandle": "foreign-key-handle-bb5d835e-5978-49ae-8221-11c8a6099a82",
+        "target": "a8980db6-eea2-4951-9517-a86dcf92cea1",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "bb5d835e-5978-49ae-8221-11c8a6099a82",
+            "sourceTableId": "e1a0a209-b24e-4d51-a8c3-d2632ae6d064",
+            "columns": [
+              {
+                "id": "fk_05346781-d76b-40a1-b74d-180f0419d98c",
+                "name": "id",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "35e96df7-2589-4061-93be-28d689b4a49c->a8980db6-eea2-4951-9517-a86dcf92cea1_ea3081fa-be34-4c00-87ae-9720df220ad4",
+        "type": "Relational",
+        "source": "35e96df7-2589-4061-93be-28d689b4a49c",
+        "targetHandle": "foreign-key-handle-ea3081fa-be34-4c00-87ae-9720df220ad4",
+        "target": "a8980db6-eea2-4951-9517-a86dcf92cea1",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "ea3081fa-be34-4c00-87ae-9720df220ad4",
+            "sourceTableId": "35e96df7-2589-4061-93be-28d689b4a49c",
+            "columns": [
+              {
+                "id": "fk_9e79a3ac-265b-4632-8b5a-cadb83a4c897",
+                "name": "id",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "a0a17669-7eb6-4b40-91c4-505959810dcf->9f15c7ec-584f-4c5d-9c72-6b1705752338_53fb70e2-c77a-4a4d-a9cc-903d03ae54fd",
+        "type": "Relational",
+        "source": "a0a17669-7eb6-4b40-91c4-505959810dcf",
+        "targetHandle": "foreign-key-handle-53fb70e2-c77a-4a4d-a9cc-903d03ae54fd",
+        "target": "9f15c7ec-584f-4c5d-9c72-6b1705752338",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "53fb70e2-c77a-4a4d-a9cc-903d03ae54fd",
+            "sourceTableId": "a0a17669-7eb6-4b40-91c4-505959810dcf",
+            "columns": [
+              {
+                "id": "fk_9be4fece-b954-481f-9932-922e19b9e844",
+                "name": "id",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "2a0a867f-f618-4850-96c0-d34d7ce15490->9f15c7ec-584f-4c5d-9c72-6b1705752338_06848050-4e71-41e5-b918-2d234d813181",
+        "type": "Relational",
+        "source": "2a0a867f-f618-4850-96c0-d34d7ce15490",
+        "targetHandle": "foreign-key-handle-06848050-4e71-41e5-b918-2d234d813181",
+        "target": "9f15c7ec-584f-4c5d-9c72-6b1705752338",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "06848050-4e71-41e5-b918-2d234d813181",
+            "sourceTableId": "2a0a867f-f618-4850-96c0-d34d7ce15490",
+            "columns": [
+              {
+                "id": "fk_e05efa0f-9428-451d-867a-7ae55345a752",
+                "name": "id",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "e1a0a209-b24e-4d51-a8c3-d2632ae6d064->9f15c7ec-584f-4c5d-9c72-6b1705752338_ed4e4324-9044-432e-8a1b-9f017a1b1119",
+        "type": "Relational",
+        "source": "e1a0a209-b24e-4d51-a8c3-d2632ae6d064",
+        "targetHandle": "foreign-key-handle-ed4e4324-9044-432e-8a1b-9f017a1b1119",
+        "target": "9f15c7ec-584f-4c5d-9c72-6b1705752338",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "ed4e4324-9044-432e-8a1b-9f017a1b1119",
+            "sourceTableId": "e1a0a209-b24e-4d51-a8c3-d2632ae6d064",
+            "columns": [
+              {
+                "id": "fk_05346781-d76b-40a1-b74d-180f0419d98c",
+                "name": "id",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "a0a17669-7eb6-4b40-91c4-505959810dcf->c3ef5f68-574f-4d43-8e5c-3499b4e3ca65_87e715ff-df59-4cb5-a181-17430e4cca08",
+        "type": "Relational",
+        "source": "a0a17669-7eb6-4b40-91c4-505959810dcf",
+        "targetHandle": "foreign-key-handle-87e715ff-df59-4cb5-a181-17430e4cca08",
+        "target": "c3ef5f68-574f-4d43-8e5c-3499b4e3ca65",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "87e715ff-df59-4cb5-a181-17430e4cca08",
+            "sourceTableId": "a0a17669-7eb6-4b40-91c4-505959810dcf",
+            "columns": [
+              {
+                "id": "fk_9be4fece-b954-481f-9932-922e19b9e844",
+                "name": "id",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "9f15c7ec-584f-4c5d-9c72-6b1705752338->c3ef5f68-574f-4d43-8e5c-3499b4e3ca65_5d591c42-cb3a-4642-92aa-8e91d6a3964e",
+        "type": "Relational",
+        "source": "9f15c7ec-584f-4c5d-9c72-6b1705752338",
+        "targetHandle": "foreign-key-handle-5d591c42-cb3a-4642-92aa-8e91d6a3964e",
+        "target": "c3ef5f68-574f-4d43-8e5c-3499b4e3ca65",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "5d591c42-cb3a-4642-92aa-8e91d6a3964e",
+            "sourceTableId": "9f15c7ec-584f-4c5d-9c72-6b1705752338",
+            "columns": [
+              {
+                "id": "fk_7888bfb2-8692-405b-9430-6fdbdd4c9eb7",
+                "name": "id",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "viewport": {
+      "x": 700,
+      "y": 450,
+      "zoom": 0.6
+    }
+  },
+  "name": "Monitoramento ambiental colaborativo - relacional",
+  "folder": {
+    "name": "Diagrams",
+    "folderType": 1,
+    "depth": 0,
+    "id": 512047
+  },
+  "id": 757272,
+  "updatedAtTimestamp": 1796331694
+}
