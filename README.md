@@ -9,8 +9,8 @@ Cidadãos registram ocorrências ambientais (descarte irregular de lixo, desmata
 | Integrante | CRUD (tabela) | Pasta |
 |---|---|---|
 | Matheus Castelo Branco de Oliveira | `acao_preservacao` | `python/app_matheus/` |
-| Marcos Vinícius de Morais Maniçoba | `TABELA_DO_MARCOS` | `python/app_marcos/` |
-| Francisco Tiago de Souza Liberato | `TABELA_DO_TIAGO` | `python/app_tiago/` |
+| Marcos Vinícius de Morais Maniçoba | `orgao` | `python/app_marcos/` |
+| Francisco Tiago de Souza Liberato | `ocorrencia` | `python/app_tiago/` |
 
 ## Estrutura do repositório
 
