@@ -17,8 +17,8 @@ Cidadãos registram ocorrências ambientais (descarte irregular de lixo, desmata
 ```
 ├── README.md
 ├── sql/
-│   ├── 01_create.sql        # criação das tabelas, restrições, índice e triggers
-│   └── 02_insert.sql        # população do banco
+│   ├── database_create.sql        # criação das tabelas, restrições, índice e triggers
+│   └── database_insert.sql        # população do banco
 ├── docs/                    # diagramas ER e relacional, relatório
 ├── python/
 │   ├── requirements.txt
@@ -65,8 +65,8 @@ O banco tem **13 tabelas**: `usuario`, `categoria`, `localizacao`, `orgao`, `oco
 
 Execute, nesta ordem, no editor SQL do Supabase (ou com `psql` no banco local):
 
-1. `sql/01_create.sql`
-2. `sql/02_insert.sql`
+1. `sql/database_create.sql`
+2. `sql/database_insert.sql`
 
 ### 3. Ambiente Python
 
@@ -136,5 +136,5 @@ PostgreSQL · Python · psycopg2 (escritas) · SQLAlchemy e pandas (consultas) �
 
 ## Entrega
 
-- Vídeo de apresentação: `LINK_DO_VIDEO`
+- Vídeo de apresentação: `https://drive.google.com/drive/folders/1rebbdLJ-Pk-5zYzTJr1iasGzlkfxh8xk?usp=drive_link`
 - Relatório: `docs/relatorio.pdf`
